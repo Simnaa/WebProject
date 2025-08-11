@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="taskbar">
+        <div class="taskbar2">
+            <a href="home.html">Home</a>
+            <a href="cart.html">cart</a>
+        </div>
+    </div>
+        <!-- <div class="img">
+         <img src="image nita.webp" style="height: 350px;width: 350px;">
+        <button type="button" class="Button" onclick="addToCart('1','green jewel' ,5000)"><b>ADD TO CART</b></button>
+        <i class="fa-solid fa-cart-shopping"
+            style="position: relative;right: 177px;top:12px;color: aliceblue;font-size: 20px;"></i>
+            <button type="button" class="Button"   style="position: relative;right: 18px;" onclick="addToCart('1','green jewel' ,5000,'https://rukminim2.flixcart.com/image/612/612/xif0q/shopsy-jewellery-set/h/x/1/mfwambaniset012-earring-necklace-set-mfw-original-imah7d7ecpyy2m4g.jpeg?q=70')"><b>BUY NOW</b></button>
+            <i class="fa-solid fa-truck-fast" style="font-size: 20px;color: aliceblue;position: relative;right: 185px;top: 12px;"></i>
+        
+    </div> -->
+
+        
+           <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/shopsy-jewellery-set/h/x/1/mfwambaniset012-earring-necklace-set-mfw-original-imah7d7ecpyy2m4g.jpeg?q=70" class="img" alt="...">
+            <div class="card-body">
+                
+                <button type="button" class="Button"style="position: relative;left:50px;" onclick="addToCart('1','Alloy Rhodium Green Jewel Set (Pack of 1)','2050','https://rukminim2.flixcart.com/image/612/612/xif0q/shopsy-jewellery-set/h/x/1/mfwambaniset012-earring-necklace-set-mfw-original-imah7d7ecpyy2m4g.jpeg?q=70')">ADD TO CART</button>
+                <i class="fa-solid fa-cart-shopping"
+            style="position: relative;right: 129px;top:23px;color: aliceblue;font-size: 20px;"></i>
+                <button type="button" class="Button" style="position: relative;left: 40px;">BUY NOW</button>
+                <i class="fa-solid fa-truck-fast" style="font-size: 20px;color: aliceblue;position: relative;right: 129px;top: 21px;"></i>
+        
+        
+            </div>
+          </div>
+
+
+
+    <div class="details">
+        <p style="color: gray;">MFW <br></p>
+        <p> Alloy Green Jewel Set (Pack of 3)<br></p>
+        <p style="font-size: 27px;"><b> ₹219</b> </p>
+        <p style="position: relative;bottom:50px;left: 70px;"><del> ₹999</del></p>
+        <p style="color: green;position: relative;bottom: 85px;left: 115px;">78% off</p>
+        <div class="details2">
+            <h2>Product Details</h2>
+            <table>
+                <tr>
+                    <th>Base Material</th>
+                    <td>Alloy</td>
+                </tr>
+                <tr>
+                    <th>Color</th>
+                    <td>Green</td>
+                </tr>
+                <tr>
+                    <th>Type</th>
+                    <td>
+                        Earring & Necklace Set</td>
+                </tr>
+                <tr>
+                    <th>Sales Package</th>
+                    <td>1Necklce,1pair earring</td>
+                </tr>
+                <tr>
+                    <th>Silver Weight </th>
+                    <td>
+                        20 g</td>
+                </tr>
+                <tr>
+                    <th>Pearl Color</th>
+                    <td>green</td>
+                </tr>
+                <tr>
+                    <th>Pearl Shape</th>
+                    <td>
+                        Round</td>
+                </tr>
+                <tr>
+                    <th>Emerald Shape
+                    </th>
+                    <td>
+                        Rectangle</td>
+                </tr>
+                <tr>
+                    <th>Gemstone</th>
+                    <td>
+                        Zircon</td>
+                </tr>
+                <tr>
+                    <th>Natural/Synthetic Ruby</th>
+                    <td>
+                        Synthetic</td>
+                </tr>
+                <tr>
+                    <th>Net Quantity</th>
+                    <td>
+                        
+3</td>
+                </tr>
+            </table>
+            <p style="text-align: justify;">Double Quality Check passed Superior quality and skin friendly: high quality as per both domestic and international standards that makes it perfectly fall on the body with no allergy to the skin. it has been made from toxic free materials anti-allergic and safe for skin. it can be worn over long time periods without any complains such as itching, rashes and swelling. Manufactured by Highest and premium quality material this product assures to remain in its original glory even after years of usage. Lifetime Gift : An ideal Wedding, valentine, birthday, anniversary gift your loved ones. women love jewellery; specially traditional jewellery adore a women. they wear it on different occasion they have huge significance on, wedding, engagement, anniversary and festive time. We can also recommend women to also wear it on regular basics.</p>
+
+        </div>
+    </div>
+    <script>
+
+        function addToCart(id, name, price,image) {
+          const cart = JSON.parse(localStorage.getItem('cart')) || [];
+          const productIndex = cart.findIndex(item => item.id === id);
+    
+          if (productIndex !== -1) {
+            cart[productIndex].quantity += 1;
+          } else {
+            cart.push({ id, name, price, quantity: 1,image});
+          }
+    
+          localStorage.setItem('cart', JSON.stringify(cart));
+          alert(`${name} added to cart!`);
+        }
+      </script>
+</body>
+
+</html>

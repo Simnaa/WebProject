@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <div class="taskbar">
+      <h1 style="position: relative;top: 40px;left: 30px;color: rgb(222, 229, 235);font-size: 37px;">FASHION JEWELLERY</h1>
+        <div class="taskbar2">
+            <a href="home.html">Home</a>
+            <a href="cart.html">Cart</a>
+        </div>
+    </div>   
+
+    <div class="finalcart">
+        <h2 style="text-align: center; position: relative; top: 20px;">SHOPPING CART</h2>
+        <div id="cart-items"></div>
+        <div class="total">Total: $0</div>
+    </div>
+
+    <script>
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsContainer = document.getElementById('cart-items');
+            cartItemsContainer.innerHTML = '';  // Clear any previous cart content
+            let total = 0;
+
+            // Loop through each cart item
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;  // Calculate the total cost
+
+                const productDiv = document.createElement('div');
+                productDiv.classList.add('cart-item');  // Add class for styling
+                productDiv.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div>
+                        <span class="product-name">${item.name}</span>
+                        <div class="product-quantity">
+                            <button onclick="decreaseQuantity(${index})">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button onclick="increaseQuantity(${index})">+</button>
+                        </div>
+                        <span class="product-price">$${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>
+                    <button class="remove" onclick="removeItem(${index})">Remove</button>
+                `;
+                cartItemsContainer.appendChild(productDiv);
+            });
+
+            // Update the total cost
+            document.querySelector('.total').textContent = `Total: $${total.toFixed(2)}`;
+        }
+
+        function increaseQuantity(index) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart[index].quantity += 1;  // Increase the quantity of the product
+            localStorage.setItem('cart', JSON.stringify(cart));  // Save updated cart to localStorage
+            loadCart();  // Reload the cart
+        }
+
+        function decreaseQuantity(index) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;  // Decrease the quantity
+            } else {
+                cart.splice(index, 1);  // Remove the item if quantity is 1
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));  // Save updated cart to localStorage
+            loadCart();  // Reload the cart
+        }
+        function removeItem(index) {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+        // Load the cart when the page loads
+        window.onload = loadCart;
+    </script>
+</body>
+</html>
+
+
